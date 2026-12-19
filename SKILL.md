@@ -251,6 +251,7 @@ python scripts/cut.py --work <dir> [--only 1,2,5]
 - **If the user's times refer to the cut video**, convert them to the original with `map_time.py` (step 9). Always re-cut from the original; never encode the cut file again.
 - **Encoding:** the video is re-encoded with H.264 CRF 20, so cuts land exactly on frames and audio and video never drift. The file is roughly the size of the original; a little bigger per minute than an OBS recording. For a smaller file, `--crf 23`.
 - **Joins:** each join gets a 10 ms audio fade. It prevents clicks and is inaudible; it is not a visual transition.
+- **Only the first audio track is kept.** Extra audio tracks (e.g. an OBS recording with separate microphone and desktop tracks), subtitles and chapters are not copied to the output. If the source has them, tell the user before cutting.
 - **If it stops halfway:** the `-n` flag blocks a retry. Delete the partial output you produced and run again.
 
 ### 7. Verify

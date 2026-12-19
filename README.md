@@ -89,12 +89,14 @@ They can also be run by hand. They all take the work folder that `transcribe.py`
 ## Status and limits
 
 - **Tested on:** four English-language screen-recorded lectures (OBS, 1080p60, webcam box in a corner, 15–28 minutes each) on Windows 11.
+- **Smoke-tested on Linux** (CachyOS, Python 3.14): every script was run from transcription to verification on short generated clips (10, 25 and 29.97 fps; `.mkv` and `.mp4`). No real lecture has been cut there yet.
 - **Not tested yet:**
   - Other spoken languages. Filler prompts exist for 16 languages, and the language detection and the rest of the pipeline are language-independent, but none of them has been run on a real recording yet.
-  - macOS and Linux.
+  - macOS.
   - Several speakers, music under the speech, noisy rooms without a noise gate.
 - **Languages written without spaces** (Japanese, Chinese, Thai): repeated-phrase detection is unreliable; silences and hidden speech still work.
 - **Re-encoding:** the output is re-encoded so cuts land on exact frames. It is roughly the size of the original.
+- **One audio track:** only the first audio track goes into the output. Extra audio tracks, subtitles and chapters are dropped.
 
 Issues and pull requests are welcome, especially reports from other languages.
 

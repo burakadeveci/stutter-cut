@@ -89,12 +89,14 @@ Betikleri elle de çalıştırabilirsin. Hepsi `transcribe.py`'nin yazdığı ç
 ## Durum ve sınırlar
 
 - **Denendiği kayıtlar:** Windows 11'de, İngilizce dört ders ekran kaydı. Kayıtlar OBS ile, 1080p60 alınmış; köşede kamera kutusu var. Her biri 15–28 dakika.
+- **Linux'ta kısa deneme yapıldı** (CachyOS, Python 3.14): bütün betikler, yazıya dökmeden doğrulamaya kadar, üretilmiş kısa kliplerde çalıştırıldı (10, 25 ve 29,97 fps; `.mkv` ve `.mp4`). Orada henüz gerçek bir ders kesilmedi.
 - **Henüz denenmedi:**
   - Başka diller. 16 dil için dolgu istemi var; dil algılama ve akışın geri kalanı dilden bağımsız. Ama gerçek bir kayıtta denenmediler.
-  - macOS ve Linux.
+  - macOS.
   - Birden fazla konuşmacı, konuşmanın altında müzik, gürültü kapısı olmayan gürültülü ortamlar.
 - **Boşluksuz yazılan diller** (Japonca, Çince, Tayca): tekrarlanan ifadeleri bulma güvenilir değil. Sessizlik ve gizli konuşma tespiti yine çalışır.
 - **Yeniden kodlama:** Kesimlerin tam kareye oturması için çıktı yeniden kodlanır. Dosya boyutu kabaca orijinal kadar olur.
+- **Tek ses kanalı:** Çıktıya yalnızca ilk ses kanalı girer. Ek ses kanalları, altyazılar ve bölümler aktarılmaz.
 
 Sorun bildirimlerine ve katkılara açığız; özellikle başka dillerden deneyimler çok işe yarar.
 
