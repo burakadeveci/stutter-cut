@@ -1,5 +1,7 @@
 # stutter-cut
 
+[![CI](https://github.com/burakadeveci/stutter-cut/actions/workflows/ci.yml/badge.svg)](https://github.com/burakadeveci/stutter-cut/actions/workflows/ci.yml)
+
 *[Türkçe](README.tr.md)*
 
 A [Claude Code](https://claude.com/claude-code) skill that removes stutters, retakes, repeated sentences and dead air from lecture and screen recordings, so you don't have to scrub through the timeline yourself.

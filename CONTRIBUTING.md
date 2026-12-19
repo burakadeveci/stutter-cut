@@ -16,11 +16,11 @@ If you speak the language, say so in the pull request, and if you can, try the p
 
 ## Checking a change
 
-There is no test suite yet. Before you open a pull request:
+Before you open a pull request:
 
-1. `python -m compileall -q scripts`
-2. `python scripts/check_env.py`
-3. Run the scripts you touched on a short clip. `transcribe.py --model base` is fast enough for a check; the later scripts use the model recorded in the work folder.
+1. `python scripts/check_env.py`
+2. `python tests/smoke.py`. It generates a short clip and runs every script that does not need the speech model; CI runs the same test on Windows, macOS and Linux.
+3. If you touched `transcribe.py`, `snippet.py` or `verify.py`, run them on a short real clip; the smoke test does not cover them. `transcribe.py --model base` is fast enough for a check, and the later scripts use the model recorded in the work folder.
 
 Say in the pull request what you ran and on which system.
 

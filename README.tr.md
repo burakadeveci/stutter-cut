@@ -1,5 +1,7 @@
 # stutter-cut
 
+[![CI](https://github.com/burakadeveci/stutter-cut/actions/workflows/ci.yml/badge.svg)](https://github.com/burakadeveci/stutter-cut/actions/workflows/ci.yml)
+
 *[English](README.md)*
 
 Ders ve ekran kayıtlarındaki takılmaları, baştan alınan cümleleri, tekrarları ve uzun boşlukları temizleyen bir [Claude Code](https://claude.com/claude-code) skill'i. Zaman çizelgesinde tek tek gezmen gerekmez.
