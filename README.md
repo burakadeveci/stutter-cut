@@ -92,9 +92,10 @@ They can also be run by hand. They all take the work folder that `transcribe.py`
 
 - **Tested on:** four English-language screen-recorded lectures (OBS, 1080p60, webcam box in a corner, 15–28 minutes each) on Windows 11.
 - **Smoke-tested on Linux** (CachyOS, Python 3.14): every script was run from transcription to verification on short generated clips (10, 25 and 29.97 fps; `.mkv` and `.mp4`). No real lecture has been cut there yet.
+- **Checked automatically:** on every push, CI installs the requirements and runs a smoke test without the speech model (`tests/smoke.py`) on Windows, macOS and Linux, with Python 3.10 and 3.14.
 - **Not tested yet:**
   - Other spoken languages. Filler prompts exist for 16 languages, and the language detection and the rest of the pipeline are language-independent, but none of them has been run on a real recording yet.
-  - macOS.
+  - macOS with the speech model. Only the model-free smoke test has run there.
   - Several speakers, music under the speech, noisy rooms without a noise gate.
 - **Languages written without spaces** (Japanese, Chinese, Thai): repeated-phrase detection is unreliable; silences and hidden speech still work.
 - **Re-encoding:** the output is re-encoded so cuts land on exact frames. It is roughly the size of the original.
