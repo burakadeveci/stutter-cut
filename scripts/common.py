@@ -158,6 +158,16 @@ def stream_time(ff, path, which):
     return int(h) * 3600 + int(m) * 60 + float(s)
 
 
+def video_frames(ff, path):
+    """Number of frames in the first video stream (packets are counted, nothing is decoded).
+    stream_time(..., "v") reports where the last packet STARTS in decode order: up to two frames short of the
+    real length, which is 0.2 s at 10 fps. For a constant-rate file, frames / fps is the exact length."""
+    r = subprocess.run([ff, "-hide_banner", "-nostats", "-i", path, "-map", "0:v:0", "-c", "copy", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    n = re.findall(r"frame=\s*(\d+)", r.stderr)
+    return int(n[-1]) if n else None
+
+
 # ---------------------------------------------------------------- work folder
 def default_workdir(video):
     stem = os.path.splitext(os.path.basename(video))[0]

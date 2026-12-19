@@ -31,12 +31,14 @@ if not os.path.exists(out):
     sys.exit(f"output missing: {out}")
 
 info = C.probe(ff, out)
-vt, at = C.stream_time(ff, out, "v"), C.stream_time(ff, out, "a")
+# the output has a constant frame rate, so frames / fps is the exact video length
+nf, at = C.video_frames(ff, out), C.stream_time(ff, out, "a")
+vt = nf / fps if nf else None
 exp = rec["expected_duration"]
 ok_dur = info["duration"] is not None and abs(info["duration"] - exp) <= 0.15
 ok_sync = vt is not None and at is not None and abs(vt - at) <= 0.1
 print(f"duration: {C.fmt_t(info['duration'])} (expected {C.fmt_t(exp)}) -> {'OK' if ok_dur else 'PROBLEM'}")
-print(f"streams: video {vt}, audio {at} s -> {'OK' if ok_sync else 'PROBLEM'}")
+print(f"streams: video {'?' if vt is None else f'{vt:.2f}'} s ({nf} frames), audio {at} s -> {'OK' if ok_sync else 'PROBLEM'}")
 print(f"file: {os.path.getsize(out) / 1e6:.1f} MB, {info['width']}x{info['height']}, {info['fps']:.2f} fps\n")
 
 wav = os.path.join(work, "out_audio.wav")
