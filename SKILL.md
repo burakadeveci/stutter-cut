@@ -3,15 +3,15 @@ name: stutter-cut
 description: >-
   Finds and cuts stutters, repeated sentences, abandoned-and-restarted takes and long dead air in lecture
   recordings, screen recordings, presentations, tutorials or any talking-head video, and writes a new file
-  without touching the original. Transcribes locally with faster-whisper (word timestamps; the audio never
-  leaves the machine), places every cut inside real silence by reading the audio energy, cuts with ffmpeg
-  and verifies every join. Works in any spoken language (English, Turkish, German, Arabic, Japanese…).
+  without touching the original. Transcribes locally with faster-whisper (the audio never leaves the
+  machine), places every cut inside real silence by reading the audio energy, cuts with ffmpeg and
+  verifies every join. Works in any spoken language.
   Use this skill whenever the user wants stumbles, retakes, repetitions, "uh/um" stretches or long pauses
   removed from a .mp4/.mkv/.mov recording, e.g. "remove the stutters / repeated takes / dead air from my
   recording", "clean up my lecture video", "there's a stumble at 2:00-2:30", "I need to cut this in CapCut",
   or in Turkish "videodaki takılmaları / tekrarları / boşlukları kes", "ders videomu temizle", "şu kayıtta
   2:00-2:30 arası takılma var". Use it even when CapCut, Premiere or another editor is mentioned: those apps
-  can't be driven from here, and this route is more precise.
+  can't be driven from here.
 ---
 
 # stutter-cut: remove stutters, retakes and dead air from talking videos
