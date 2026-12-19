@@ -1,0 +1,4 @@
+# tested with faster-whisper 1.2.1, imageio-ffmpeg 0.8.2, numpy 2.5.2 (Python 3.14, Windows 11)
+faster-whisper>=1.2
+imageio-ffmpeg>=0.5
+numpy>=1.24
