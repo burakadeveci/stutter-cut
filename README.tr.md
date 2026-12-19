@@ -98,7 +98,7 @@ Betikleri elle de çalıştırabilirsin. Hepsi `transcribe.py`'nin yazdığı ç
 - **Yeniden kodlama:** Kesimlerin tam kareye oturması için çıktı yeniden kodlanır. Dosya boyutu kabaca orijinal kadar olur.
 - **Tek ses kanalı:** Çıktıya yalnızca ilk ses kanalı girer. Ek ses kanalları, altyazılar ve bölümler aktarılmaz.
 
-Sorun bildirimlerine ve katkılara açığız; özellikle başka dillerden deneyimler çok işe yarar.
+Sorun bildirimlerine ve katkılara açığız; özellikle başka dillerden deneyimler çok işe yarar. Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında (İngilizce).
 
 ## Gizlilik
 

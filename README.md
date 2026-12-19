@@ -98,7 +98,7 @@ They can also be run by hand. They all take the work folder that `transcribe.py`
 - **Re-encoding:** the output is re-encoded so cuts land on exact frames. It is roughly the size of the original.
 - **One audio track:** only the first audio track goes into the output. Extra audio tracks, subtitles and chapters are dropped.
 
-Issues and pull requests are welcome, especially reports from other languages.
+Issues and pull requests are welcome, especially reports from other languages; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Privacy
 

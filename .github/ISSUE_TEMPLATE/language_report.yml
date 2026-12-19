@@ -1,0 +1,50 @@
+name: Language or platform report
+description: You tried the skill on another spoken language, on macOS or on Linux; tell us how it went
+body:
+  - type: markdown
+    attributes:
+      value: |
+        So far the skill has been used on real recordings only in English and on Windows. A report that it works is as useful as a report that it doesn't. Please do not attach the recording.
+  - type: input
+    id: language
+    attributes:
+      label: Spoken language
+      placeholder: Turkish
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system and Python version.
+      placeholder: macOS 15, Python 3.12
+    validations:
+      required: true
+  - type: input
+    id: recording
+    attributes:
+      label: Recording
+      description: Length, resolution and frame rate, container, recording tool.
+      placeholder: 18 min, 1080p30, .mp4 from Zoom
+  - type: dropdown
+    id: detection
+    attributes:
+      label: Was the language detected correctly?
+      options:
+        - "Yes"
+        - "No, I had to pass --lang"
+        - I passed --lang from the start
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: How did it go?
+      description: Were the stumbles found? Were fillers caught? Did any cut clip a word? Anything you had to fix by hand?
+    validations:
+      required: true
+  - type: textarea
+    id: fillers
+    attributes:
+      label: Fillers in this language
+      description: Optional. The fillers speakers of this language really use, and a natural "let me say that again" phrase. They help to add or improve the filler prompt.

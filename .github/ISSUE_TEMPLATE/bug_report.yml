@@ -1,0 +1,57 @@
+name: Bug report
+description: A script fails, a cut clips a word, a check reports the wrong thing
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not attach the recording itself. Script output and a few transcript lines are enough; remove anything private from them first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you asked Claude to do, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step?
+      options:
+        - Install / check_env.py
+        - transcribe.py (language detection, transcription)
+        - candidates.py (finding stumbles)
+        - snippet.py / strip.py
+        - snap.py (placing cuts)
+        - cut.py (encoding)
+        - verify.py
+        - map_time.py
+        - The instructions in SKILL.md (Claude did the wrong thing)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Script output
+      description: The command and what it printed, including any WARNING, PROBLEM or traceback lines.
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system and Python version (the first line of check_env.py shows the Python).
+      placeholder: Windows 11, Python 3.14
+    validations:
+      required: true
+  - type: input
+    id: recording
+    attributes:
+      label: Recording
+      description: Spoken language, length, resolution and frame rate, container, and the recording tool if you know it.
+      placeholder: English, 22 min, 1080p60, .mkv from OBS
+  - type: input
+    id: versions
+    attributes:
+      label: Package versions
+      description: faster-whisper, imageio-ffmpeg and numpy (pip list shows them).
