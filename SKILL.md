@@ -65,6 +65,7 @@ The skill works in any language; Whisper medium is multilingual. But a wrong lan
 ## Tools
 
 The scripts live in `scripts/`; run each as `python <skill-folder>/scripts/<script>.py ...` (`python3` on macOS/Linux).
+- **Which Python:** if `<skill-folder>/.venv` exists, the packages are in there; run every script with `<skill-folder>/.venv/bin/python` (on Windows `<skill-folder>\.venv\Scripts\python.exe`) instead of `python`.
 - **ffmpeg:** the exe bundled with the `imageio-ffmpeg` package. There may be no ffmpeg on PATH; if you run ffmpeg by hand, use the path `check_env.py` prints.
 - **Speech recognition:** `faster-whisper` (medium model, CPU, int8). The model (~1.5 GB) downloads on first use; after that everything runs locally.
 - **Keep the installs.** They are needed for the next video; don't uninstall them when the job is done.
@@ -83,7 +84,8 @@ The scripts live in `scripts/`; run each as `python <skill-folder>/scripts/<scri
 
 ### 0. Environment
 Run `check_env.py`.
-- If something is missing, tell the user what would be installed and install it **only after they agree** (`python -m pip install faster-whisper imageio-ffmpeg`).
+- If something is missing, tell the user what would be installed and install it **only after they agree** (`python -m pip install -r <skill-folder>/requirements.txt`).
+- If pip refuses with `externally-managed-environment` or there is no pip at all (most Linux distributions, Homebrew's Python on macOS), don't force it with `--break-system-packages`. Make a virtual environment in the skill folder and install there: `python3 -m venv <skill-folder>/.venv`, then `<skill-folder>/.venv/bin/python -m pip install -r <skill-folder>/requirements.txt`. From then on use that Python (see Tools).
 - If they ask about privacy: the audio never leaves the computer; only the model is downloaded once from Hugging Face.
 
 ### 1. Transcribe (background)

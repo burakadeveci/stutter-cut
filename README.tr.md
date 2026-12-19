@@ -40,8 +40,12 @@ python -m pip install -r "$env:USERPROFILE\.claude\skills\stutter-cut\requiremen
 ```bash
 # macOS / Linux
 git clone https://github.com/burakadeveci/stutter-cut.git ~/.claude/skills/stutter-cut
-python3 -m pip install -r ~/.claude/skills/stutter-cut/requirements.txt
+cd ~/.claude/skills/stutter-cut
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
+
+macOS ve Linux'ta paketler skill klasörünün içindeki bir sanal ortama (`.venv`) kurulur. Çünkü çoğu Linux dağıtımı ve Homebrew'un Python'u düz `pip install` komutunu reddeder (`externally-managed-environment`). Bu ortam varsa skill onu kullanır.
 
 Sonra yeni bir Claude Code oturumu aç. Skill kendiliğinden tanınır.
 

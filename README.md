@@ -34,8 +34,12 @@ Clone the repository into your Claude Code skills folder:
 ```bash
 # macOS / Linux
 git clone https://github.com/burakadeveci/stutter-cut.git ~/.claude/skills/stutter-cut
-python3 -m pip install -r ~/.claude/skills/stutter-cut/requirements.txt
+cd ~/.claude/skills/stutter-cut
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
+
+On macOS and Linux the packages go into a virtual environment (`.venv`) inside the skill folder, because most Linux distributions and Homebrew's Python refuse a plain `pip install` (`externally-managed-environment`). The skill uses that environment when it is there.
 
 ```powershell
 # Windows (PowerShell)

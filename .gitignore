@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.venv/
 
 # never commit recordings or working files
 *.mp4

@@ -1,13 +1,23 @@
 """Environment check: ffmpeg (+libx264), faster-whisper, model cache. Says what to install if something is missing."""
+import importlib.util
 import os
 import subprocess
 import sys
 
+ok = True
+print("python:", sys.executable, sys.version.split()[0])
+missing = [pkg for mod, pkg in (("numpy", "numpy"), ("faster_whisper", "faster-whisper"), ("imageio_ffmpeg", "imageio-ffmpeg"))
+           if importlib.util.find_spec(mod) is None]
+if "numpy" in missing:
+    # the shared helpers need numpy, so nothing else can be checked on a machine that has nothing installed yet
+    print("  ! missing: " + ", ".join(missing) + " -> after asking the user: python -m pip install " + " ".join(missing))
+    print("    (if pip answers 'externally-managed-environment', install into a virtual environment: see step 0 of SKILL.md)")
+    print("RESULT: MISSING")
+    sys.exit(1)
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C  # noqa: E402
 
-ok = True
-print("python:", sys.version.split()[0])
 ff = C.find_ffmpeg()
 print("ffmpeg:", ff)
 enc = subprocess.run([ff, "-hide_banner", "-encoders"], capture_output=True, text=True, errors="replace").stdout
