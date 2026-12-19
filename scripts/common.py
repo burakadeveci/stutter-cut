@@ -106,6 +106,15 @@ def _fix_fps(f):
     return f
 
 
+def fps_arg(fps):
+    """Frame rate in the form ffmpeg should get it. NTSC rates go out as exact fractions (29.97 -> 30000/1001);
+    a decimal such as 29.97003 makes ffmpeg write a non-standard rate (979001/32666) into the output."""
+    for num in (24000, 30000, 48000, 60000, 120000):
+        if abs(fps - num / 1001) < 1e-6:
+            return f"{num}/1001"
+    return f"{fps:.6f}".rstrip("0").rstrip(".")
+
+
 def probe(ff, path):
     r = subprocess.run([ff, "-hide_banner", "-i", path], capture_output=True, text=True,
                        encoding="utf-8", errors="replace")

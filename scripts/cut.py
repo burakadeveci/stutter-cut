@@ -73,7 +73,7 @@ with open(os.path.join(work, f"cut_record_{os.path.splitext(os.path.basename(out
 print(f"{len(cuts)} cut(s), removed {removed:.2f} s, expected duration {C.fmt_t(dur - removed)}\noutput: {out}", flush=True)
 
 ff = C.find_ffmpeg()
-fps_arg = f"{fps:.6f}".rstrip("0").rstrip(".")
+fps_arg = C.fps_arg(fps)
 cmd = [ff, "-hide_banner", "-nostdin", "-n", "-loglevel", "warning", "-stats", "-stats_period", "15", "-i", src, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
        "-c:v", "libx264", "-preset", a.preset, "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-r", fps_arg]
 if meta.get("bt709"):
